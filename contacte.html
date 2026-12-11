@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulari de contacte de Marc Expósito">
+    <title>Contacte | Marc Expósito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="pagina">
+        <!-- Columna esquerra: nom, menú i enllaços -->
+        <header>
+            <p class="nom"><a href="index.html">Marc Expósito</a></p>
+            <p class="rol">Tècnic de sistemes i xarxes</p>
+            <p class="intro">Estudio ASIX amb el perfil de ciberseguretat. M'agrada que les coses funcionin i que estiguin ben protegides.</p>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="sobre-mi.html">Sobre mi</a></li>
+                    <li><a href="projectes.html">Projectes</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contacte.html" class="actiu">Contacte</a></li>
+                </ul>
+            </nav>
+            <ul class="xarxes">
+                <li><a href="https://github.com/mexposito67" target="_blank">GitHub</a></li>
+                <li><a href="mailto:marc.exposito.manzano@gmail.com">Correu</a></li>
+            </ul>
+        </header>
+
+        <!-- Contingut principal -->
+        <main>
+            <section>
+                <h1>Contacte</h1>
+                <p>Si tens una pràctica, una feina o una pregunta, escriu-me. També em pots enviar un correu directament a <a href="mailto:marc.exposito.manzano@gmail.com">marc.exposito.manzano@gmail.com</a>.</p>
+                <p class="avis">Aquest formulari és demostratiu. Comprova les dades però no envia el missatge.</p>
+            </section>
+
+            <!-- Formulari amb validació HTML5 -->
+            <section>
+                <form action="#" method="post">
+                    <div class="camp">
+                        <label for="nom">Nom i cognoms <span class="obligatori">*</span></label>
+                        <input type="text" id="nom" name="nom" placeholder="Anna Garcia Puig" required minlength="3" maxlength="60" pattern="[A-Za-zÀ-ÿ·' ]+">
+                        <span class="ajuda">Només lletres, de 3 a 60 caràcters.</span>
+                    </div>
+
+                    <div class="camp">
+                        <label for="correu">Correu electrònic <span class="obligatori">*</span></label>
+                        <input type="email" id="correu" name="correu" placeholder="nom@domini.com" required maxlength="80">
+                    </div>
+
+                    <div class="camp">
+                        <label for="assumpte">Assumpte <span class="obligatori">*</span></label>
+                        <input type="text" id="assumpte" name="assumpte" placeholder="De què vols parlar" required minlength="5" maxlength="80">
+                        <span class="ajuda">De 5 a 80 caràcters.</span>
+                    </div>
+
+                    <div class="camp">
+                        <label for="missatge">Missatge <span class="obligatori">*</span></label>
+                        <textarea id="missatge" name="missatge" rows="6" placeholder="Escriu el teu missatge" required minlength="10" maxlength="500"></textarea>
+                        <span class="ajuda">De 10 a 500 caràcters.</span>
+                    </div>
+
+                    <p class="ajuda">Els camps amb <span class="obligatori">*</span> són obligatoris.</p>
+                    <button type="submit" class="boto">Enviar missatge</button>
+                </form>
+            </section>
+
+            <!-- Peu de pàgina -->
+            <footer>
+                <p>Fet a mà amb HTML i CSS per Marc Expósito Manzano, 2026.</p>
+                <p>Projecte del mòdul de Llenguatges de marques, ASIX.</p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
