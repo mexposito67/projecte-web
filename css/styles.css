@@ -1,0 +1,530 @@
+/* ===== Variables de colors ===== */
+:root {
+    --fons: #0d1b2a;
+    --fons-clar: #142538;
+    --text: #94a8bd;
+    --titol: #e4ecf4;
+    --accent: #7cc4fa;
+    --linia: #24384f;
+}
+
+/* ===== Estils generals ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Geist", "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text);
+    background-color: var(--fons);
+    /* llum suau a dalt a l'esquerra */
+    background-image: radial-gradient(circle at 15% 10%, #1a3350 0, transparent 45%);
+    background-attachment: fixed;
+}
+
+h1, h2, h3 {
+    color: var(--titol);
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+a {
+    color: var(--titol);
+    text-decoration: none;
+}
+
+a:hover,
+a:focus {
+    color: var(--accent);
+}
+
+a:focus,
+button:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+strong {
+    color: var(--titol);
+    font-weight: 500;
+}
+
+/* ===== Estructura en dues columnes ===== */
+.pagina {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    gap: 64px;
+}
+
+/* columna esquerra fixa */
+header {
+    flex: 0 0 42%;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 96px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding: 96px 0;
+}
+
+/* ===== Capçalera ===== */
+.nom {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.nom a {
+    color: var(--titol);
+}
+
+.rol {
+    color: var(--titol);
+    font-size: 1.25rem;
+    margin: 10px 0 16px;
+}
+
+.intro {
+    max-width: 320px;
+}
+
+/* ===== Menú vertical ===== */
+nav ul {
+    list-style: none;
+    margin-top: 48px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+/* línia que es fa llarga al passar per sobre */
+nav a::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background-color: var(--text);
+    transition: width 0.2s, background-color 0.2s;
+}
+
+nav a:hover::before,
+nav a:focus::before,
+nav a.actiu::before {
+    width: 64px;
+    background-color: var(--titol);
+}
+
+nav a:hover,
+nav a.actiu {
+    color: var(--titol);
+}
+
+/* enllaços externs */
+.xarxes {
+    list-style: none;
+    margin-top: auto;
+    display: flex;
+    gap: 24px;
+}
+
+.xarxes a {
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.xarxes a:hover {
+    color: var(--titol);
+}
+
+/* ===== Seccions ===== */
+section {
+    margin-bottom: 96px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+/* ===== Llista d'experiència i formació ===== */
+.llista {
+    list-style: none;
+}
+
+.element {
+    display: flex;
+    gap: 24px;
+    padding: 20px;
+    margin: 0 -20px 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.data {
+    flex: 0 0 110px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding-top: 4px;
+}
+
+.element h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.element p {
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+}
+
+/* quan passes per sobre d'un element els altres es veuen més apagats */
+.llista:hover .element {
+    opacity: 0.5;
+}
+
+.llista .element:hover {
+    opacity: 1;
+    background-color: var(--fons-clar);
+}
+
+.llista .element:hover h3 {
+    color: var(--accent);
+}
+
+/* etiquetes */
+.etiquetes {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiquetes li {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent);
+    background-color: rgba(124, 196, 250, 0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.enllac-fletxa {
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+}
+
+.enllac-fletxa:hover {
+    border-bottom-color: var(--accent);
+}
+
+/* ===== Galeria ===== */
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.galeria figure {
+    position: relative;
+    flex: 1 1 calc(50% - 16px);
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid var(--linia);
+}
+
+.galeria img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    filter: grayscale(60%);
+    transition: transform 0.5s, filter 0.5s;
+}
+
+/* text que apareix sobre la imatge */
+.galeria figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 40px 16px 14px;
+    color: var(--titol);
+    font-size: 0.9rem;
+    background: linear-gradient(transparent, rgba(13, 27, 42, 0.95));
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.galeria figure:hover img {
+    transform: scale(1.06);
+    filter: grayscale(0);
+}
+
+.galeria figure:hover figcaption {
+    opacity: 1;
+}
+
+/* ===== Taula ===== */
+.taula-contenidor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--linia);
+}
+
+th {
+    color: var(--titol);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--text);
+}
+
+td:first-child {
+    color: var(--titol);
+}
+
+tbody tr {
+    transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+    background-color: var(--fons-clar);
+}
+
+/* ===== Formulari ===== */
+.avis {
+    font-size: 0.9rem;
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+}
+
+.camp {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+}
+
+label {
+    color: var(--titol);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.obligatori {
+    color: var(--accent);
+}
+
+.ajuda {
+    font-size: 0.8rem;
+    margin-top: 6px;
+}
+
+input,
+textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--titol);
+    background-color: var(--fons-clar);
+    border: 1px solid var(--linia);
+    border-radius: 6px;
+    padding: 12px 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #5d7187;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* camps que no compleixen les restriccions */
+input:user-invalid,
+textarea:user-invalid {
+    border-color: #f2777a;
+}
+
+.boto {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--accent);
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.boto:hover {
+    background-color: rgba(124, 196, 250, 0.1);
+}
+
+/* ===== Peu de pàgina ===== */
+footer {
+    font-size: 0.85rem;
+    border-top: 1px solid var(--linia);
+    padding-top: 24px;
+}
+
+footer p {
+    margin-bottom: 4px;
+}
+
+/* ===== Responsive: tauletes ===== */
+@media (max-width: 768px) {
+    .pagina {
+        flex-direction: column;
+        gap: 0;
+        padding: 0 32px;
+    }
+
+    header {
+        position: static;
+        height: auto;
+        padding: 64px 0 32px;
+    }
+
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+        margin-top: 32px;
+    }
+
+    nav a::before {
+        display: none;
+    }
+
+    nav a.actiu {
+        color: var(--accent);
+    }
+
+    .xarxes {
+        margin-top: 24px;
+    }
+
+    main {
+        padding: 32px 0 64px;
+    }
+
+    section {
+        margin-bottom: 64px;
+    }
+
+    .nom {
+        font-size: 2.5rem;
+    }
+}
+
+/* ===== Responsive: mòbils ===== */
+@media (max-width: 480px) {
+    .pagina {
+        padding: 0 20px;
+    }
+
+    .nom {
+        font-size: 2rem;
+    }
+
+    .element {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .data {
+        flex-basis: auto;
+    }
+
+    .galeria figure {
+        flex: 1 1 100%;
+    }
+
+    th,
+    td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+
+    .boto {
+        width: 100%;
+    }
+}
+
+/* llista normal amb punts de color */
+.llista-simple {
+    list-style: none;
+}
+
+.llista-simple li {
+    padding-left: 20px;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.llista-simple li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent);
+}
